@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Accueil from "./pages/Accueil";
 import Films, { filmsDepart } from "./pages/Films";
@@ -31,7 +31,7 @@ function App() {
   }
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Navbar />
       <Routes>
         <Route path="/" element={<Accueil films={films} />} />
@@ -39,7 +39,7 @@ function App() {
         <Route path="/ajouter" element={<AjouterFilm onAjouter={ajouterFilm} />} />
         <Route path="/favoris" element={<Favoris films={films} favoris={favoris} ajouterFavori={ajouterFavori} supprimerFilm={supprimerFilm} />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
